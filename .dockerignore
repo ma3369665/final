@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+server/db/*.db
+server/db/*.db-shm
+server/db/*.db-wal
+server/database.json
+server/public/uploads/
+.git/
+.vscode/
+.idea/
+.DS_Store
+npm-debug.log*

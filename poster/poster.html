@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROWGRESS — Academic Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ PAGE & PRINT SETUP ============ */
+  @page {
+    size: 100cm 150cm;
+    margin: 0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    width: 100cm;
+    height: 150cm;
+    font-family: 'Inter', sans-serif;
+    background: #0a1628;
+    color: #e0e8f5;
+    overflow: hidden;
+  }
+
+  /* ============ POSTER CONTAINER ============ */
+  .poster {
+    width: 100cm;
+    height: 150cm;
+    background: linear-gradient(180deg, #0a1628 0%, #0d1f3c 15%, #0a1628 50%, #0d1f3c 85%, #0a1628 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.8cm 2cm;
+    overflow: hidden;
+  }
+
+  /* Background pattern overlay */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('images/poster_bg_pattern.png');
+    background-size: 30cm;
+    background-repeat: repeat;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow accent top-left */
+  .poster::after {
+    content: '';
+    position: absolute;
+    top: -15cm;
+    left: -10cm;
+    width: 50cm;
+    height: 50cm;
+    background: radial-gradient(circle, rgba(0, 210, 190, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .poster > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 2cm;
+    padding-bottom: 1.2cm;
+    border-bottom: 0.12cm solid;
+    border-image: linear-gradient(90deg, transparent, #00d2be, #4fc3f7, #00d2be, transparent) 1;
+    margin-bottom: 1cm;
+    flex-shrink: 0;
+  }
+
+  .header-logo {
+    width: 8cm;
+    height: 8cm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.15cm solid rgba(0, 210, 190, 0.5);
+    box-shadow: 0 0 1.5cm rgba(0, 210, 190, 0.25);
+    flex-shrink: 0;
+  }
+
+  .header-text {
+    flex: 1;
+    text-align: center;
+  }
+
+  .header-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.8cm;
+    font-weight: 900;
+    letter-spacing: 0.3cm;
+    background: linear-gradient(135deg, #00d2be 0%, #4fc3f7 40%, #00e5a0 70%, #4fc3f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 0.3cm;
+    filter: drop-shadow(0 0 0.3cm rgba(0, 210, 190, 0.3));
+  }
+
+  .header-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1cm;
+    font-weight: 300;
+    color: #8eafc4;
+    letter-spacing: 0.15cm;
+    margin-bottom: 0.5cm;
+  }
+
+  .header-authors {
+    font-size: 0.85cm;
+    font-weight: 600;
+    color: #c8dbe8;
+    margin-bottom: 0.2cm;
+  }
+
+  .header-institution {
+    font-size: 0.72cm;
+    font-weight: 400;
+    color: #6b8da6;
+  }
+
+  .header-institution span {
+    color: #00d2be;
+    font-weight: 600;
+  }
+
+  .header-banner {
+    width: 10cm;
+    height: 8cm;
+    border-radius: 0.5cm;
+    object-fit: cover;
+    border: 0.08cm solid rgba(79, 195, 247, 0.3);
+    box-shadow: 0 0.3cm 1.5cm rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+  }
+
+  /* ============ HERO BANNER ============ */
+  .hero-banner-section {
+    width: 100%;
+    margin-bottom: 1cm;
+    flex-shrink: 0;
+  }
+
+  .hero-banner-section img {
+    width: 100%;
+    height: 9cm;
+    object-fit: cover;
+    border-radius: 0.5cm;
+    border: 0.08cm solid rgba(0, 210, 190, 0.2);
+    box-shadow: 0 0.3cm 2cm rgba(0, 0, 0, 0.3);
+  }
+
+  /* ============ MAIN CONTENT GRID ============ */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1cm;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* ============ SECTION CARDS ============ */
+  .section {
+    background: linear-gradient(145deg, rgba(15, 30, 55, 0.9) 0%, rgba(10, 22, 40, 0.95) 100%);
+    border: 0.06cm solid rgba(0, 210, 190, 0.15);
+    border-radius: 0.4cm;
+    padding: 0.7cm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.12cm;
+    background: linear-gradient(90deg, #00d2be, #4fc3f7, #00e5a0);
+    border-radius: 0.4cm 0.4cm 0 0;
+  }
+
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05cm;
+    font-weight: 800;
+    color: #00d2be;
+    text-transform: uppercase;
+    letter-spacing: 0.08cm;
+    margin-bottom: 0.5cm;
+    display: flex;
+    align-items: center;
+    gap: 0.3cm;
+  }
+
+  .section-title .icon {
+    font-size: 1.1cm;
+    display: inline-flex;
+  }
+
+  .section-text {
+    font-size: 0.55cm;
+    line-height: 1.55;
+    color: #b0c4d8;
+    text-align: justify;
+  }
+
+  .section-text strong {
+    color: #00d2be;
+    font-weight: 600;
+  }
+
+  /* ============ BULLET LISTS ============ */
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .bullet-list li {
+    font-size: 0.52cm;
+    line-height: 1.5;
+    color: #b0c4d8;
+    padding: 0.15cm 0;
+    padding-left: 0.7cm;
+    position: relative;
+  }
+
+  .bullet-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #00d2be;
+    font-weight: bold;
+    font-size: 0.55cm;
+  }
+
+  .bullet-list li strong {
+    color: #e0e8f5;
+    font-weight: 600;
+  }
+
+  /* ============ FEATURE PILLS ============ */
+  .feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25cm;
+    margin-top: 0.3cm;
+  }
+
+  .pill {
+    background: linear-gradient(135deg, rgba(0, 210, 190, 0.12) 0%, rgba(79, 195, 247, 0.08) 100%);
+    border: 0.04cm solid rgba(0, 210, 190, 0.3);
+    border-radius: 0.8cm;
+    padding: 0.15cm 0.4cm;
+    font-size: 0.42cm;
+    font-weight: 600;
+    color: #00d2be;
+    white-space: nowrap;
+  }
+
+  /* ============ TABLES ============ */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.48cm;
+    margin-top: 0.3cm;
+  }
+
+  .data-table thead th {
+    background: linear-gradient(135deg, rgba(0, 210, 190, 0.2) 0%, rgba(79, 195, 247, 0.15) 100%);
+    color: #00d2be;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04cm;
+    padding: 0.25cm 0.3cm;
+    text-align: left;
+    border-bottom: 0.06cm solid rgba(0, 210, 190, 0.3);
+    font-size: 0.45cm;
+  }
+
+  .data-table tbody td {
+    padding: 0.2cm 0.3cm;
+    border-bottom: 0.03cm solid rgba(79, 195, 247, 0.08);
+    color: #b0c4d8;
+    vertical-align: top;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background: rgba(0, 210, 190, 0.03);
+  }
+
+  .data-table tbody td:first-child {
+    color: #e0e8f5;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ============ COLUMN SPANS ============ */
+  .col-span-2 {
+    grid-column: span 2;
+  }
+
+  .col-span-3 {
+    grid-column: span 3;
+  }
+
+  /* ============ IMAGE CONTAINERS ============ */
+  .image-container {
+    width: 100%;
+    border-radius: 0.3cm;
+    overflow: hidden;
+    border: 0.05cm solid rgba(0, 210, 190, 0.15);
+    margin: 0.3cm 0;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .image-caption {
+    text-align: center;
+    font-size: 0.4cm;
+    color: #6b8da6;
+    font-style: italic;
+    padding: 0.15cm;
+    background: rgba(10, 22, 40, 0.8);
+  }
+
+  /* ============ VISION BOX ============ */
+  .vision-box {
+    background: linear-gradient(135deg, rgba(0, 210, 190, 0.08) 0%, rgba(79, 195, 247, 0.05) 100%);
+    border: 0.06cm solid rgba(0, 210, 190, 0.25);
+    border-radius: 0.4cm;
+    padding: 0.6cm 0.8cm;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vision-box::before {
+    content: '"';
+    position: absolute;
+    top: -0.3cm;
+    left: 0.3cm;
+    font-size: 3cm;
+    color: rgba(0, 210, 190, 0.08);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .vision-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65cm;
+    font-weight: 500;
+    font-style: italic;
+    color: #c8dbe8;
+    line-height: 1.5;
+  }
+
+  /* ============ STATS ROW ============ */
+  .stats-row {
+    display: flex;
+    gap: 0.4cm;
+    margin-top: 0.3cm;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: linear-gradient(145deg, rgba(0, 210, 190, 0.1) 0%, rgba(79, 195, 247, 0.05) 100%);
+    border: 0.04cm solid rgba(0, 210, 190, 0.2);
+    border-radius: 0.3cm;
+    padding: 0.3cm;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8cm;
+    font-weight: 800;
+    color: #00d2be;
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 0.35cm;
+    color: #6b8da6;
+    text-transform: uppercase;
+    letter-spacing: 0.03cm;
+  }
+
+  /* ============ RESULTS GRID ============ */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3cm;
+  }
+
+  .result-item {
+    background: rgba(0, 210, 190, 0.05);
+    border-left: 0.12cm solid #00d2be;
+    padding: 0.25cm 0.35cm;
+    border-radius: 0 0.2cm 0.2cm 0;
+  }
+
+  .result-item h4 {
+    font-size: 0.45cm;
+    font-weight: 700;
+    color: #e0e8f5;
+    margin-bottom: 0.1cm;
+  }
+
+  .result-item p {
+    font-size: 0.4cm;
+    color: #8eafc4;
+    line-height: 1.4;
+  }
+
+  /* ============ TECH STACK BADGES ============ */
+  .tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2cm;
+  }
+
+  .tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1cm;
+    background: rgba(0, 210, 190, 0.08);
+    border: 0.03cm solid rgba(0, 210, 190, 0.2);
+    border-radius: 0.15cm;
+    padding: 0.1cm 0.25cm;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.38cm;
+    color: #4fc3f7;
+    font-weight: 500;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.8cm;
+    border-top: 0.08cm solid;
+    border-image: linear-gradient(90deg, transparent, #00d2be, #4fc3f7, #00d2be, transparent) 1;
+    margin-top: 0.8cm;
+    flex-shrink: 0;
+  }
+
+  .footer-left {
+    font-size: 0.48cm;
+    color: #6b8da6;
+  }
+
+  .footer-center {
+    text-align: center;
+  }
+
+  .footer-right {
+    text-align: right;
+    font-size: 0.42cm;
+    color: #6b8da6;
+  }
+
+  .footer-logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2cm;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00d2be, #4fc3f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ============ REFERENCES ============ */
+  .references-list {
+    list-style: none;
+    counter-reset: ref-counter;
+  }
+
+  .references-list li {
+    counter-increment: ref-counter;
+    font-size: 0.4cm;
+    color: #8eafc4;
+    line-height: 1.5;
+    padding: 0.08cm 0;
+    padding-left: 0.6cm;
+    position: relative;
+  }
+
+  .references-list li::before {
+    content: '[' counter(ref-counter) ']';
+    position: absolute;
+    left: 0;
+    color: #00d2be;
+    font-weight: 700;
+    font-size: 0.38cm;
+  }
+
+  /* ============ FUTURE PLANS GRID ============ */
+  .future-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25cm;
+  }
+
+  .future-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.2cm;
+    padding: 0.2cm;
+    background: rgba(79, 195, 247, 0.04);
+    border-radius: 0.2cm;
+    border: 0.03cm solid rgba(79, 195, 247, 0.1);
+  }
+
+  .future-icon {
+    font-size: 0.6cm;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .future-item h4 {
+    font-size: 0.42cm;
+    font-weight: 700;
+    color: #e0e8f5;
+    margin-bottom: 0.05cm;
+  }
+
+  .future-item p {
+    font-size: 0.38cm;
+    color: #8eafc4;
+    line-height: 1.3;
+  }
+
+  /* ============ BMC GRID ============ */
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2cm;
+  }
+
+  .bmc-item {
+    padding: 0.2cm 0.3cm;
+    background: rgba(0, 210, 190, 0.04);
+    border-radius: 0.2cm;
+    border-left: 0.08cm solid #00d2be;
+  }
+
+  .bmc-item h4 {
+    font-size: 0.4cm;
+    font-weight: 700;
+    color: #00d2be;
+    margin-bottom: 0.08cm;
+    text-transform: uppercase;
+    letter-spacing: 0.02cm;
+  }
+
+  .bmc-item p {
+    font-size: 0.38cm;
+    color: #8eafc4;
+    line-height: 1.35;
+  }
+
+  /* Section with image beside */
+  .section-with-image {
+    display: flex;
+    gap: 0.5cm;
+    align-items: flex-start;
+  }
+
+  .section-with-image .section-image {
+    width: 40%;
+    border-radius: 0.3cm;
+    flex-shrink: 0;
+  }
+
+  .section-with-image .section-content {
+    flex: 1;
+  }
+
+  /* Objectives check list */
+  .check-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1cm 0.3cm;
+  }
+
+  .check-list li {
+    font-size: 0.48cm;
+    color: #b0c4d8;
+    padding: 0.12cm 0;
+    padding-left: 0.65cm;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .check-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #00e5a0;
+    font-weight: 900;
+    font-size: 0.5cm;
+  }
+
+  /* Motivation compact table */
+  .motivation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.45cm;
+  }
+
+  .motivation-table td {
+    padding: 0.18cm 0.25cm;
+    border-bottom: 0.03cm solid rgba(0, 210, 190, 0.08);
+    color: #b0c4d8;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+
+  .motivation-table td:first-child {
+    color: #e0e8f5;
+    font-weight: 600;
+    width: 35%;
+    white-space: nowrap;
+    padding-right: 0.4cm;
+  }
+
+  .motivation-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ============ ABSTRACT PILLS ============ */
+  .abstract-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2cm;
+    margin-top: 0.25cm;
+  }
+
+  .abstract-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.15cm;
+    padding: 0.18cm 0.25cm;
+    background: rgba(0, 210, 190, 0.06);
+    border-radius: 0.2cm;
+    border: 0.03cm solid rgba(0, 210, 190, 0.12);
+  }
+
+  .abstract-feature-icon {
+    color: #00d2be;
+    font-weight: 800;
+    font-size: 0.45cm;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  .abstract-feature p {
+    font-size: 0.43cm;
+    color: #b0c4d8;
+    line-height: 1.3;
+  }
+
+  .abstract-feature strong {
+    color: #e0e8f5;
+  }
+
+  /* Glow accent bottom-right */
+  .glow-br {
+    position: absolute;
+    bottom: -10cm;
+    right: -10cm;
+    width: 40cm;
+    height: 40cm;
+    background: radial-gradient(circle, rgba(79, 195, 247, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="glow-br"></div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header">
+    <img src="images/fox_logo.jpg" alt="GROWGRESS Fox Logo" class="header-logo">
+    <div class="header-text">
+      <h1 class="header-title">GROWGRESS</h1>
+      <p class="header-subtitle">A Smart Workspace for Focus, Growth & Academic Excellence</p>
+      <p class="header-authors">Sheref Elsawy · Mariam Bauomy · Omar Nasr · Mahmoud Adel · Hesham Hegazy</p>
+      <p class="header-institution">Faculty of IT & Computer Science · Sinai University &nbsp;|&nbsp; Supervisor: <span>Dr. Shaimaa Ayman</span></p>
+    </div>
+    <img src="images/hero_banner.jpg" alt="GROWGRESS Banner" class="header-banner">
+  </header>
+
+  <!-- ═══════════════ HERO BANNER ═══════════════ -->
+  <div class="hero-banner-section">
+    <img src="images/results_dashboard.png" alt="GROWGRESS Dashboard Overview">
+  </div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <div class="content-grid">
+
+    <!-- ─── COLUMN 1, ROW 1: Abstract ─── -->
+    <div class="section">
+      <h2 class="section-title"><span class="icon">📋</span> Abstract</h2>
+      <p class="section-text">
+        GROWGRESS is a digital ecosystem designed to optimize productivity and supervised learning through a dual operational framework.
+      </p>
+      <div class="abstract-features">
+        <div class="abstract-feature">
+          <span class="abstract-feature-icon">⚙️</span>
+          <p><strong>Professional Mode</strong> — Self-directed task, focus session, project & goal management.</p>
+        </div>
+        <div class="abstract-feature">
+          <span class="abstract-feature-icon">🎓</span>
+          <p><strong>Advisor Mode</strong> — Educators & mentors monitor progress and provide guidance.</p>
+        </div>
+        <div class="abstract-feature">
+          <span class="abstract-feature-icon">🤖</span>
+          <p><strong>AI-Powered Support</strong> — Intelligent assistance for learning & decision-making.</p>
+        </div>
+        <div class="abstract-feature">
+          <span class="abstract-feature-icon">🎮</span>
+          <p><strong>Gamified Experience</strong> — Virtual companion growth tied to user performance.</p>
+        </div>
+        <div class="abstract-feature" style="grid-column: span 2;">
+          <span class="abstract-feature-icon">☁️</span>
+          <p><strong>Scalable Architecture</strong> — Built with React, Node.js, and a multi-tier cloud architecture.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── COLUMN 2, ROW 1: Problem Statement ─── -->
+    <div class="section col-span-2">
+      <h2 class="section-title"><span class="icon">⚠️</span> Problem Statement</h2>
+      <p class="section-text">
+        Today's students rely on multiple disconnected applications for studying, task management, note-taking, scheduling, and habit tracking. This fragmented digital experience creates unnecessary complexity, reduces productivity, and makes it difficult to maintain consistent academic progress. Existing productivity solutions often lack personalized learning support, motivational mechanisms, collaborative features, and a unified view of student growth.
+      </p>
+      <p class="section-text" style="margin-top:0.2cm;">
+        <strong>Growgress</strong> addresses these challenges by providing an all-in-one platform that integrates AI-powered learning assistance, productivity tools, habit tracking, gamification, and community engagement to support continuous academic success.
+      </p>
+      <!-- Vision -->
+      <div class="vision-box" style="margin-top: 0.35cm;">
+        <p class="vision-text">
+          "Empowering students with a unified, AI-driven ecosystem that transforms productivity, learning, and personal growth into a single engaging experience."
+        </p>
+      </div>
+    </div>
+
+    <!-- ─── COLUMN 1, ROW 2: Key Challenges ─── -->
+    <div class="section">
+      <h2 class="section-title"><span class="icon">🔍</span> Key Challenges</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Challenge</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fragmented Tools</td>
+            <td>Students switch between multiple apps, causing inefficiency and cognitive overload.</td>
+          </tr>
+          <tr>
+            <td>Low Motivation</td>
+            <td>Traditional tools lack rewards, progression & interactive experiences.</td>
+          </tr>
+          <tr>
+            <td>Limited Personalization</td>
+            <td>Most platforms do not adapt to individual learning styles.</td>
+          </tr>
+          <tr>
+            <td>No Collaboration</td>
+            <td>Students study in isolation without peer support or accountability.</td>
+          </tr>
+          <tr>
+            <td>Scattered Tracking</td>
+            <td>Goals, habits & study activities tracked separately — no holistic view.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── COLUMN 2, ROW 2: Motivation ─── -->
+    <div class="section">
+      <h2 class="section-title"><span class="icon">💡</span> Motivation</h2>
+      <table class="motivation-table">
+        <tr><td>Task Mgmt Gaps</td><td>Traditional tools lack adaptability and real-time progress visibility.</td></tr>
+        <tr><td>Low Engagement</td><td>Absence of gamification leads to rapid motivation decline.</td></tr>
+        <tr><td>Fragmented Workflows</td><td>Users context-switch between LMS, workspaces & productivity apps.</td></tr>
+        <tr><td>Supervision Gaps</td><td>No unified platform supports real-time oversight with collaboration.</td></tr>
+        <tr><td>Time Management</td><td>Tools fail to help users prioritize effectively across multiple tasks.</td></tr>
+      </table>
+    </div>
+
+    <!-- ─── COLUMN 3, ROW 2: Objectives ─── -->
+    <div class="section">
+      <h2 class="section-title"><span class="icon">🎯</span> Objectives</h2>
+      <ul class="bullet-list">
+        <li>Flexible, role-based task management system</li>
+        <li>Clear progress visualization with interactive charts</li>
+        <li>Gamification: virtual pet, XP, coins, streaks</li>
+        <li>Automated tracking — reduce manual effort</li>
+        <li>Built-in real-time communication & notifications</li>
+        <li>Supervisory oversight tools for advisors</li>
+        <li>Web-based, mobile-friendly, cost-effective platform</li>
+      </ul>
+      <div class="feature-pills">
+        <span class="pill">🐾 Pet System</span>
+        <span class="pill">⭐ XP Engine</span>
+        <span class="pill">🔥 Streaks</span>
+        <span class="pill">📊 Analytics</span>
+        <span class="pill">💬 Messaging</span>
+        <span class="pill">👁️ Oversight</span>
+      </div>
+    </div>
+
+    <!-- ─── ROW 3: Methods & System Architecture (full width) ─── -->
+    <div class="section col-span-2">
+      <h2 class="section-title"><span class="icon">🏗️</span> Methods & System Architecture</h2>
+      <div class="section-with-image">
+        <img src="images/architecture_diagram.png" alt="System Architecture" class="section-image">
+        <div class="section-content">
+          <table class="data-table">
+            <thead>
+              <tr><th>Layer</th><th>Technologies</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Frontend</td>
+                <td>React SPA + Vite, Tailwind CSS, React Router, Zustand, Framer Motion, Component-based UI</td>
+              </tr>
+              <tr>
+                <td>Backend</td>
+                <td>Node.js + Express.js, RESTful API, JWT auth, bcrypt, CORS middleware, Socket.IO</td>
+              </tr>
+              <tr>
+                <td>Database</td>
+                <td>SQLite, normalized schema, JOIN-optimized queries, migrations, connection pooling, file-level backup</td>
+              </tr>
+              <tr>
+                <td>AI & Services</td>
+                <td>OpenAI API, contextual prompt building, async skeleton loaders, Pet growth ↔ XP engine, real-time notifications</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── COLUMN 3, ROW 3: Technology Stack ─── -->
+    <div class="section">
+      <h2 class="section-title"><span class="icon">🛠️</span> Technology Stack</h2>
+      <div style="margin-bottom: 0.3cm;">
+        <h4 style="font-size:0.45cm; color:#4fc3f7; font-weight:700; margin-bottom:0.15cm;">FRONTEND</h4>
+        <div class="tech-badges">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">Vite</span>
+          <span class="tech-badge">Tailwind CSS</span>
+          <span class="tech-badge">React Router</span>
+          <span class="tech-badge">Zustand</span>
+          <span class="tech-badge">Framer Motion</span>
+          <span class="tech-badge">TipTap</span>
+        </div>
+      </div>
+      <div style="margin-bottom: 0.3cm;">
+        <h4 style="font-size:0.45cm; color:#4fc3f7; font-weight:700; margin-bottom:0.15cm;">BACKEND</h4>
+        <div class="tech-badges">
+          <span class="tech-badge">Node.js</span>
+          <span class="tech-badge">Express.js</span>
+          <span class="tech-badge">JWT</span>
+          <span class="tech-badge">bcrypt</span>
+          <span class="tech-badge">Socket.IO</span>
+          <span class="tech-badge">Helmet.js</span>
+        </div>
+      </div>
+      <div style="margin-bottom: 0.3cm;">
+        <h4 style="font-size:0.45cm; color:#4fc3f7; font-weight:700; margin-bottom:0.15cm;">DATABASE</h4>
+        <div class="tech-badges">
+          <span class="tech-badge">SQLite</span>
+          <span class="tech-badge">SQL JOINs</span>
+          <span class="tech-badge">Migrations</span>
+          <span class="tech-badge">Seeds</span>
+          <span class="tech-badge">Backups</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:0.45cm; color:#4fc3f7; font-weight:700; margin-bottom:0.15cm;">AI & LIBRARIES</h4>
+        <div class="tech-badges">
+          <span class="tech-badge">OpenAI API</span>
+          <span class="tech-badge">Recharts</span>
+          <span class="tech-badge">Three.js</span>
+          <span class="tech-badge">React Flow</span>
+          <span class="tech-badge">DnD-Kit</span>
+          <span class="tech-badge">MLflow</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ROW 4: Results & Discussion (full width) ─── -->
+    <div class="section col-span-3">
+      <h2 class="section-title"><span class="icon">📊</span> Results & Discussion</h2>
+      <div class="results-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="result-item">
+          <h4>🏠 Dashboard</h4>
+          <p>Daily overview: tasks, XP, pet status, focus timer & streaks. SPA loads in &lt;100ms.</p>
+        </div>
+        <div class="result-item">
+          <h4>📚 Study OS</h4>
+          <p>Pomodoro focus mode, AI Copilot, Knowledge Drive, AI Flashcards/Quizzes, Mind Maps, Audio Deep Dives.</p>
+        </div>
+        <div class="result-item">
+          <h4>📈 Growth Hub</h4>
+          <p>Kanban assignment tables with advisor/workspace toggle; advisors can export analytics reports.</p>
+        </div>
+        <div class="result-item">
+          <h4>🎓 Advisor Mode</h4>
+          <p>Assign tasks/deadlines, monitor submissions, track at-risk students, generate reports, real-time messaging.</p>
+        </div>
+        <div class="result-item">
+          <h4>🏆 Progress</h4>
+          <p>Long-term XP analytics (avg score 87), focus trend charts (21h 40m weekly), achievement badges, streaks.</p>
+        </div>
+        <div class="result-item">
+          <h4>👤 Profile</h4>
+          <p>Social feed, co-working rooms, leaderboard, mini-games, mentorship network, pet evolution, activity heatmap.</p>
+        </div>
+      </div>
+      <div class="stats-row" style="margin-top: 0.4cm;">
+        <div class="stat-card">
+          <div class="stat-value">&lt;100ms</div>
+          <div class="stat-label">SPA Load Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">87</div>
+          <div class="stat-label">Avg XP Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">21h 40m</div>
+          <div class="stat-label">Weekly Focus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">6+</div>
+          <div class="stat-label">Core Modules</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Dual</div>
+          <div class="stat-label">Pro & Advisor Modes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ROW 5: Business Model ─── -->
+    <div class="section col-span-2">
+      <h2 class="section-title"><span class="icon">💼</span> Business Model Canvas</h2>
+      <div class="bmc-grid">
+        <div class="bmc-item">
+          <h4>Key Partners</h4>
+          <p>Schools & universities, EdTech platforms, OpenAI, Stripe, Google Cloud</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Key Activities</h4>
+          <p>Platform dev (React/Node.js), gamification design, AI integration, marketing</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Value Proposition</h4>
+          <p>Gamified productivity with pet rewards; dual Pro & Advisor modes; AI-powered</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Key Resources</h4>
+          <p>Web platform, gamification engine, AI capabilities, dev team</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Customer Segments</h4>
+          <p>Students, parents & teachers, young professionals, self-improvers</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Customer Relationships</h4>
+          <p>Gamified engagement, personalized AI insights, streak notifications, advisor support</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Channels</h4>
+          <p>Web app, social media (TikTok/Instagram), EdTech institutions, online communities</p>
+        </div>
+        <div class="bmc-item">
+          <h4>Revenue Streams</h4>
+          <p>Freemium, student plans, advisor/family plans, institutional licensing, in-app purchases</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ROW 5, COL 3: Future Plans ─── -->
+    <div class="section">
+      <h2 class="section-title"><span class="icon">🚀</span> Future Plans</h2>
+      <div class="future-grid" style="grid-template-columns: 1fr;">
+        <div class="future-item">
+          <span class="future-icon">📱</span>
+          <div>
+            <h4>Native Mobile Apps</h4>
+            <p>iOS & Android via React Native; offline sync & push notifications.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <span class="future-icon">🧠</span>
+          <div>
+            <h4>AI Habit Prediction</h4>
+            <p>ML to detect patterns & suggest personalized routines.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <span class="future-icon">🤝</span>
+          <div>
+            <h4>Enhanced Social</h4>
+            <p>Mentorship matching, challenge collaboration & peer marketplaces.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <span class="future-icon">🐘</span>
+          <div>
+            <h4>PostgreSQL Migration</h4>
+            <p>Scale from SQLite for high-concurrency production.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <span class="future-icon">🎙️</span>
+          <div>
+            <h4>Voice Control</h4>
+            <p>Natural language task creation and hands-free management.</p>
+          </div>
+        </div>
+        <div class="future-item">
+          <span class="future-icon">🌍</span>
+          <div>
+            <h4>Accessibility & i18n</h4>
+            <p>WAI compliance, multi-language support & cultural adaptation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ROW 6: References (full width) ─── -->
+    <div class="section col-span-3">
+      <h2 class="section-title"><span class="icon">📚</span> References</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 1cm;">
+        <ol class="references-list">
+          <li>Deterding et al. (2011). <em>From Game Design Elements to Gamefulness.</em> ACM.</li>
+          <li>Ryan & Deci (2000). <em>Intrinsic & Extrinsic Motivations.</em> Contemp. Educational Psychology.</li>
+          <li>Nielsen, J. (1994). <em>Usability Engineering.</em> Morgan Kaufmann.</li>
+          <li>Al-Fraihat et al. (2020). <em>Evaluating E-learning Systems Success.</em> Computers in Human Behavior.</li>
+        </ol>
+        <ol class="references-list" style="counter-reset: ref-counter 4;">
+          <li>Meta Open Source (2024). React Documentation. react.dev</li>
+          <li>Node.js Foundation (2024). Node.js Docs. nodejs.org</li>
+          <li>Woolf, B.P. (2010). <em>Building Intelligent Interactive Tutors.</em> MIT Press.</li>
+          <li>Tailwind Labs (2024). Tailwind CSS Documentation. tailwindcss.com</li>
+        </ol>
+      </div>
+    </div>
+
+  </div><!-- end content-grid -->
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-left">
+      Faculty of IT & Computer Science · Sinai University<br>
+      Supervisor: Dr. Shaimaa Ayman
+    </div>
+    <div class="footer-center">
+      <div class="footer-logo-text">GROWGRESS</div>
+      <div style="font-size:0.42cm; color:#6b8da6;">Grow With Focus · 2024–2025</div>
+    </div>
+    <div class="footer-right">
+      Sheref Elsawy · Mariam Bauomy · Omar Nasr<br>
+      Mahmoud Adel · Hesham Hegazy
+    </div>
+  </footer>
+
+</div><!-- end poster -->
+</body>
+</html>

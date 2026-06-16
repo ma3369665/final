@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  
+  --color-brand-bg: hsl(220, 20%, 7%);
+  --color-brand-text: hsl(150, 10%, 92%);
+  --color-brand-primary: hsl(152, 72%, 46%);
+  --color-brand-accent: hsl(42, 90%, 55%);
+}
+
+@layer base {
+  :root {
+    --bg: hsl(220, 20%, 7%);
+    --sidebar: rgba(255, 255, 255, 0.02);
+    --sidebar-bg: rgba(255, 255, 255, 0.02);
+    --nav-active-bg: rgba(255,255,255,0.08);
+    --nav-active-txt: var(--color-brand-primary);
+    --topbar: rgba(255, 255, 255, 0.02);
+    --card: rgba(255, 255, 255, 0.03);
+    --card2: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --card-hover: rgba(255, 255, 255, 0.06);
+    --hover: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.05);
+    --border2: rgba(255, 255, 255, 0.08);
+    --active: rgba(255, 255, 255, 0.08);
+    --btn-green: var(--color-brand-primary);
+    --btn-green-h: var(--color-brand-primary);
+    --green: var(--color-brand-primary);
+    --green2: var(--color-brand-primary);
+    --green-bright: #5af2b3;
+    --coin: var(--color-brand-accent);
+    --text: var(--color-brand-text);
+    --text-sub: rgba(231,242,236,0.7);
+    --text-dim: rgba(231,242,236,0.5);
+    --muted: rgba(231,242,236,0.68);
+    --dim: rgba(231,242,236,0.45);
+    --streak-bg: rgba(153, 27, 27, 0.35);
+    --streak-border: rgba(220, 38, 38, 0.35);
+    --streak-txt: #fca5a5;
+    --red: #ef4444;
+    --red-bg: rgba(153, 27, 27, 0.35);
+    --red-bd: rgba(220, 38, 38, 0.35);
+    --accent: #20d489;
+  }
+
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 44px 44px;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Universal smoother interactions */
+  button, a, input, textarea, select {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  img, video {
+    content-visibility: auto;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #10b981, #22d3ee);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #34d399, #67e8f9);
+  }
+
+  /* GPU-accelerated smooth scrolling for all scrollable containers */
+  .custom-scrollbar {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+  }
+
+  /* Universal Glassmorphism for inline styles matching --card, --sidebar, --topbar */
+  .an-card,
+  [style*="var(--card)"],
+  [style*="var(--sidebar)"],
+  [style*="var(--topbar)"] {
+    backdrop-filter: blur(10px) !important;
+  }
+
+  /* Universal Glowing Buttons (matching landing page CTA) */
+  [style*="var(--btn-green)"] {
+    box-shadow: 0 0 15px rgba(32, 212, 137, 0.3);
+    transition: all 0.3s;
+  }
+  [style*="var(--btn-green)"]:hover {
+    box-shadow: 0 0 25px rgba(32, 212, 137, 0.5);
+    filter: brightness(1.1);
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.03) translateY(-2px); }
+  }
+  .animate-breathe {
+    animation: breathe 3.5s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  @keyframes float-character {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float-character {
+    animation: float-character 4.5s ease-in-out infinite;
+  }
+
+  @keyframes shadow-pulse {
+    0%, 100% { transform: scale(1) translateX(-50%); opacity: 0.5; }
+    50% { transform: scale(0.7) translateX(-50%); opacity: 0.2; }
+  }
+  .animate-shadow-pulse {
+    animation: shadow-pulse 4.5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  @keyframes spin-slow-reverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  .animate-spin-slow-reverse {
+    animation: spin-slow-reverse 12s linear infinite;
+  }
+
+  /* ═══════════════════════════════════════════════════════ */
+  /* ─── PET STAGE VISUAL EFFECTS ────────────────────────  */
+  /* ═══════════════════════════════════════════════════════ */
+  .pet-stage-1 { filter: drop-shadow(0 0 15px rgba(251,191,36,0.25)); }
+  .pet-stage-2 { filter: drop-shadow(0 0 15px rgba(251,146,60,0.25)); }
+  .pet-stage-3 { filter: drop-shadow(0 0 18px rgba(251,146,60,0.3)); }
+  .pet-stage-4 { filter: drop-shadow(0 0 20px rgba(239,68,68,0.3)); }
+  .pet-stage-5 { filter: saturate(1.1) drop-shadow(0 0 20px rgba(252,211,77,0.3)); }
+  .pet-stage-6 { filter: saturate(1.1) drop-shadow(0 0 22px rgba(167,139,250,0.35)); }
+  .pet-stage-7 { filter: saturate(1.15) brightness(1.03) drop-shadow(0 0 25px rgba(239,68,68,0.4)); }
+  .pet-stage-8 { filter: saturate(1.2) brightness(1.05) drop-shadow(0 0 25px rgba(96,165,250,0.4)); }
+  .pet-stage-9 { filter: saturate(1.25) brightness(1.05) drop-shadow(0 0 28px rgba(250,204,21,0.45)); }
+  .pet-stage-10 { 
+    filter: saturate(1.3) brightness(1.1) contrast(1.05) 
+            drop-shadow(0 0 30px rgba(250,204,21,0.5))
+            drop-shadow(0 0 60px rgba(167,139,250,0.3));
+    animation: legendary-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes legendary-pulse {
+    0%, 100% { filter: saturate(1.3) brightness(1.1) contrast(1.05) drop-shadow(0 0 30px rgba(250,204,21,0.5)) drop-shadow(0 0 60px rgba(167,139,250,0.3)); }
+    50% { filter: saturate(1.4) brightness(1.15) contrast(1.08) drop-shadow(0 0 40px rgba(250,204,21,0.6)) drop-shadow(0 0 80px rgba(167,139,250,0.4)); }
+  }
+}
+
+.store-shell .sidebar {
+  width: 210px;
+  min-width: 210px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  transition: transform .27s cubic-bezier(.4,0,.2,1);
+  z-index: 50;
+  flex-shrink: 0;
+}
+.store-shell .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 48; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.store-shell .sidebar-close-btn { display: none; }
+.store-shell .hamburger-btn { display: none; }
+@media (max-width: 1024px) {
+  .store-shell .sidebar {
+    width: 190px;
+    min-width: 190px;
+  }
+}
+@media (max-width: 768px) {
+  .store-shell .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); box-shadow: 4px 0 24px rgba(0,0,0,.5); }
+  .store-shell .sidebar--open { transform: translateX(0); }
+  .store-shell .sidebar-overlay { display: block; }
+  .store-shell .sidebar-overlay--open { opacity: 1; pointer-events: all; }
+  .store-shell .sidebar-close-btn { display: flex !important; }
+  .store-shell .hamburger-btn { display: flex !important; }
+}
