@@ -5,7 +5,18 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const db = new Database(path.join(__dirname, 'growgress.db'));
+function resolveDbPath() {
+  const configured = process.env.DATABASE_URL || process.env.SQLITE_PATH;
+  if (!configured) {
+    return path.join(__dirname, 'growgress.db');
+  }
+  if (configured.startsWith('file:')) {
+    return configured.replace(/^file:\/\//, '').replace(/^file:/, '');
+  }
+  return configured;
+}
+
+const db = new Database(resolveDbPath());
 
 // Add PRAGMAs for performance and foreign key support
 db.pragma('journal_mode = WAL');

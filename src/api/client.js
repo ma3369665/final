@@ -1,11 +1,7 @@
 import axios from 'axios';
 
-// Default to relative /api in production, or localhost:5001 in dev
-const baseURL = import.meta.env.VITE_API_URL 
-  ? import.meta.env.VITE_API_URL 
-  : import.meta.env.PROD 
-    ? '/api' 
-    : 'http://localhost:5001/api';
+const baseURL = import.meta.env.VITE_API_URL
+  || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
 
 const apiClient = axios.create({
   baseURL,

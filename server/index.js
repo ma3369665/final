@@ -44,27 +44,59 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const PORT = process.env.PORT || 5000;
+const isProduction = process.env.NODE_ENV === 'production';
+
+function getAllowedOrigins() {
+  if (!isProduction) {
+    return ['http://localhost:5173', 'http://127.0.0.1:5173'];
+  }
+
+  const clientUrl = process.env.CLIENT_URL;
+  if (!clientUrl) {
+    console.warn('CLIENT_URL is not set; browser CORS requests may be blocked in production.');
+    return [];
+  }
+
+  return clientUrl.split(',').map((origin) => origin.trim()).filter(Boolean);
+}
+
+const allowedOrigins = getAllowedOrigins();
+
 const app = express();
 const httpServer = createServer(app);
 
-// Socket.io setup
 const io = new Server(httpServer, {
   cors: {
-    origin: '*',
-    methods: ['GET', 'POST']
-  }
+    origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+    methods: ['GET', 'POST'],
+    credentials: true,
+  },
 });
 
 setupSockets(io);
 
-const PORT = process.env.PORT || 5001;
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin) {
+      callback(null, true);
+      return;
+    }
 
-// Define allowed origins
-const allowedOrigins = process.env.NODE_ENV === 'production' 
-  ? [process.env.CLIENT_URL || 'https://growgress.com'] 
-  : ['http://localhost:5173', 'http://127.0.0.1:5173', '*'];
+    if (!isProduction) {
+      callback(null, allowedOrigins.includes(origin));
+      return;
+    }
 
-app.use(cors({ origin: allowedOrigins, credentials: true }));
+    if (allowedOrigins.length === 0) {
+      callback(new Error('CLIENT_URL is not configured'));
+      return;
+    }
+
+    callback(null, allowedOrigins.includes(origin));
+  },
+  credentials: true,
+}));
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } })); // allow serving images across origins
 app.use(morgan('dev'));
 
@@ -165,8 +197,8 @@ io.on('connection', (socket) => {
   });
 });
 
-// Serve static frontend files in production
-if (process.env.NODE_ENV === 'production') {
+// Optionally serve the built frontend when SERVE_FRONTEND=true
+if (isProduction && process.env.SERVE_FRONTEND === 'true') {
   app.use(express.static(path.join(__dirname, '../dist')));
   app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, '../dist/index.html'));
